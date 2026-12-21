@@ -16,24 +16,24 @@ const MINT: Colour = [108, 255, 220, 255];
 const RED: Colour = [255, 80, 99, 255];
 const GOLD: Colour = [255, 198, 72, 255];
 const ACTIONS: [(&str, &str, KeyCode); 4] = [
-    ("RESUME", "ESC", Escape),
-    ("RESTART FIGHT", "R", KeyR),
-    ("DISTRICTS", "D", KeyD),
-    ("CONTROLS", "C", KeyC),
+    ("계속", "ESC", Escape),
+    ("전투 재시작", "R", KeyR),
+    ("구역 선택", "D", KeyD),
+    ("조작법", "C", KeyC),
 ];
 const DISTRICTS: [&str; 6] = [
-    "STATION",
-    "NIGHT MARKET",
-    "FERRY",
-    "ARCADE",
-    "GARDEN",
-    "AIR TAXI",
+    "역",
+    "야시장",
+    "나루터",
+    "오락실",
+    "정원",
+    "항공 택시",
 ];
 pub const NUMBERS: [KeyCode; 6] = [Digit1, Digit2, Digit3, Digit4, Digit5, Digit6];
 const MIX: [(Channel, &str, Colour); 3] = [
-    (Channel::Master, "MASTER", PAPER),
-    (Channel::Music, "MUSIC", MINT),
-    (Channel::Effects, "EFFECTS", GOLD),
+    (Channel::Master, "전체", PAPER),
+    (Channel::Music, "음악", MINT),
+    (Channel::Effects, "효과음", GOLD),
 ];
 const TRACK: f32 = 399.;
 const SPAN: f32 = 71.;
@@ -222,7 +222,7 @@ impl Menu {
         for x in [134., 143.] {
             u.rect(x, 54., 6., 21., MINT);
         }
-        u.text(160., 54., 3., PAPER, "PAUSED");
+        u.text(160., 54., 3., PAPER, "일시 정지");
         u.text(290., 54., 1., MINT, &format!("DISTRICT {:02}", g.zone + 1));
         u.text(290., 68., 1., PAPER, DISTRICTS[g.zone]);
         let secs = g.scene.time as u32;
@@ -237,7 +237,7 @@ impl Menu {
             let y = action_y(i);
             let selected = self.right.is_none() && self.row == i;
             let name = match (self.page, i) {
-                (Page::Districts, 2) | (Page::Controls, 3) => "AUDIO MIX",
+                (Page::Districts, 2) | (Page::Controls, 3) => "음량 조절",
                 _ => label,
             };
             u.rect(134., y, 174., 24., if selected { MINT } else { SLATE });
@@ -264,26 +264,26 @@ impl Menu {
                     let fg = if selected { INK } else { PAPER };
                     u.text(339., y + 5., 1., fg, &format!("{}  {}", i + 1, name));
                     if i == g.zone {
-                        u.text(473., y + 5., 1., if selected { INK } else { MINT }, "HERE");
+                        u.text(473., y + 5., 1., if selected { INK } else { MINT }, "현재");
                     }
                 }
             }
             Page::Audio => self.mix(u, player),
         }
         u.rect(134., 229., 372., 1., SLATE);
-        u.text(134., 241., 1., COOL, "HEALTH");
+        u.text(134., 241., 1., COOL, "체력");
         u.text(182., 241., 1., hp_color, &format!("{hp}%"));
-        u.text(252., 241., 1., COOL, "RIVALS");
+        u.text(252., 241., 1., COOL, "상대");
         let rivals = g.fight.remaining();
         u.text(300., 241., 1., PAPER, &format!("{rivals} / {}", COUNT - 1));
         let state = if hp == 0 {
-            "DOWN"
+            "쓰러짐"
         } else if rivals == 0 {
-            "CLEARED"
+            "제압 완료"
         } else if g.fight.active {
-            "IN COMBAT"
+            "전투 중"
         } else {
-            "FREE ROAM"
+            "자유 이동"
         };
         u.text(
             506. - width(state, 1.),
@@ -304,7 +304,7 @@ impl Menu {
         u.text(506. - width(help, 1.), 301., 1., COOL, help);
     }
     fn mix(&self, u: &mut Ui, player: &Player) {
-        u.text(332., 111., 1., MINT, "AUDIO MIX");
+        u.text(332., 111., 1., MINT, "음량 조절");
         u.rect(396., 114., 110., 1., SLATE);
         for (i, &(channel, label, tint)) in MIX.iter().enumerate() {
             let y = slider_y(i);
@@ -349,7 +349,7 @@ impl Menu {
             };
             u.rect(143. + 3. * i as f32, 283. - height, 2., height, tint);
         }
-        u.text(169., 273., 1., tint, "RADIO");
+        u.text(169., 273., 1., tint, "라디오");
         u.text(214., 273., 1., PAPER, "DIGITAL EMPIRE");
         u.rect(
             422.,
@@ -373,18 +373,18 @@ impl Menu {
 }
 fn controls(u: &mut Ui) {
     for (i, (key, label)) in [
-        ("WASD", "MOVE / SHIFT RUN"),
-        ("J / K", "COMBO / KICK"),
-        ("U / I", "THROW / DISC"),
-        ("L", "PARRY / HOLD GUARD"),
-        ("SPACE", "DODGE"),
-        ("E", "INTERACT"),
-        ("Q / R", "ORBIT"),
-        ("T / G", "TILT"),
-        ("C", "RESET CAMERA"),
-        ("1 - 6", "CHANGE DISTRICT"),
+        ("WASD", "이동 / SHIFT 달리기"),
+        ("J / K", "연속 공격 / 발차기"),
+        ("U / I", "던지기 / 원반"),
+        ("L", "받아치기 / 길게 눌러 방어"),
+        ("SPACE", "회피"),
+        ("E", "상호작용"),
+        ("Q / R", "시점 회전"),
+        ("T / G", "시점 기울이기"),
+        ("C", "시점 초기화"),
+        ("1 - 6", "구역 이동"),
         #[cfg(target_arch = "wasm32")]
-        ("F", "FULLSCREEN"),
+        ("F", "전체 화면"),
     ]
     .iter()
     .enumerate()

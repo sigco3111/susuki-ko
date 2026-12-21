@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -18,11 +18,11 @@ h1 span { color:#ff4353; }
 </style>
 </head>
 <body>
-<canvas id="game" tabindex="0" aria-label="Rainstrike. Use WASD to move, J to attack and Escape for controls."></canvas>
+<canvas id="game" tabindex="0" aria-label="레인스트라이크. WASD 이동, J 공격, Esc 조작법."></canvas>
 <div id="boot">
   <h1>RAIN<span>STRIKE</span></h1>
-  <div id="status" role="status">Loading the harbor…</div>
-  <noscript>Enable JavaScript to play.</noscript>
+  <div id="status" role="status">항구를 불러오는 중…</div>
+  <noscript>게임을 실행하려면 자바스크립트를 켜세요.</noscript>
 </div>
 <script type="module">
 const game = document.querySelector("#game");
@@ -50,12 +50,12 @@ addEventListener("keydown", e => {
 
 function fail(error) {
   console.error(error);
-  status.textContent = "Could not start Rainstrike. Check your connection and WebGPU support, then reload.";
+  status.textContent = "레인스트라이크를 시작하지 못했습니다. 연결 상태와 WebGPU 지원을 확인한 뒤 새로고침해 주세요.";
 }
 if (location.protocol === "file:" || !window.isSecureContext) {
-  status.textContent = "Open Rainstrike over HTTPS or on localhost to play.";
+  status.textContent = "레인스트라이크는 HTTPS 또는 로컬호스트에서 열어 주세요.";
 } else if (!navigator.gpu) {
-  status.textContent = "Rainstrike needs a browser with WebGPU and hardware acceleration enabled.";
+  status.textContent = "레인스트라이크를 실행하려면 WebGPU와 하드웨어 가속이 필요합니다.";
 } else {
   addEventListener("unhandledrejection", e => fail(e.reason));
   try {
