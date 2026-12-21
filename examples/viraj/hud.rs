@@ -58,10 +58,10 @@ fn logo(u: &mut Ui) {
 use winit::keyboard::KeyCode;
 const SLATE: Colour = [39, 51, 72, 255];
 pub const ACTIONS: [(&str, &str, KeyCode); 4] = [
-    ("RESUME", "ESC", KeyCode::Escape),
-    ("RESTART STAGE", "R", KeyCode::KeyR),
-    ("GARAGE", "G", KeyCode::KeyG),
-    ("CONTROLS", "C", KeyCode::KeyC),
+    ("계속", "ESC", KeyCode::Escape),
+    ("구간 재시작", "R", KeyCode::KeyR),
+    ("차고", "G", KeyCode::KeyG),
+    ("조작법", "C", KeyCode::KeyC),
 ];
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Fader {
@@ -113,9 +113,9 @@ impl Fader {
     fn draw(self, g: &Game, u: &mut Ui) {
         let (x, y, w) = self.layout(g.mode);
         let (label, key, colour) = match self {
-            Engine => ("ENGINE", "I", GOLD),
-            Music => ("MUSIC", "J", MINT),
-            Copilot => ("COPILOT", "N", [139, 194, 255, 255]),
+            Engine => ("엔진", "I", GOLD),
+            Music => ("음악", "J", MINT),
+            Copilot => ("안내 음성", "N", [139, 194, 255, 255]),
         };
         let level = self.level(g);
         let muted = g.muted || (self == Music && !g.music) || (self == Copilot && !g.navigator);
@@ -163,7 +163,7 @@ fn mix(g: &Game, u: &mut Ui) {
     if !garage {
         u.rect(332., 113., 18., 14., SLATE);
         middle(u, 341., 117., 1., COOL, "M");
-        u.text(360., 117., 1., PAPER, "MASTER");
+        u.text(360., 117., 1., PAPER, "전체");
         u.text(
             489.,
             117.,
@@ -291,7 +291,7 @@ fn radio(g: &Game, u: &mut Ui) {
     }
     let mut at = x + 24.;
     if g.mode == Mode::Pause {
-        u.text(at, mid - 3., 1., accent, "RADIO");
+        u.text(at, mid - 3., 1., accent, "라디오");
         at += 38.;
     }
     u.text(
@@ -306,7 +306,7 @@ fn radio(g: &Game, u: &mut Ui) {
     } else if !g.music || g.music_level == 0 {
         "MUSIC OFF  [J]"
     } else if g.radio_errors >= SONGS.len() {
-        "RADIO OFFLINE"
+        "라디오 꺼짐"
     } else {
         SONGS[g.playlist.current()].1
     };
@@ -335,7 +335,7 @@ fn pause(g: &Game, u: &mut Ui) {
     for x in [134., 143.] {
         u.rect(x, 54., 6., 21., GOLD);
     }
-    u.text(160., 54., 3., PAPER, "PAUSED");
+    u.text(160., 54., 3., PAPER, "일시 정지");
     u.text(290., 54., 1., GOLD, &format!("STAGE {:02}", stage + 1));
     u.text(290., 68., 1., PAPER, STAGES[stage]);
     let time = stamp(g.time);
@@ -357,7 +357,7 @@ fn pause(g: &Game, u: &mut Ui) {
             1.,
             fg,
             if i == 3 && g.show_controls {
-                "AUDIO MIX"
+                "음량 조절"
             } else {
                 action
             },
@@ -374,17 +374,17 @@ fn pause(g: &Game, u: &mut Ui) {
     }
     if g.show_controls {
         for (i, (key, label)) in [
-            ("W / S", "GAS / BRAKE / REV"),
-            ("A / D", "STEER"),
-            ("SPACE", "HANDBRAKE"),
+            ("W / S", "가속 / 제동·후진"),
+            ("A / D", "조향"),
+            ("SPACE", "핸드브레이크"),
             ("R", "RECOVER AT REST +2S"),
-            ("E", "HOLD IN PIT TO FIX"),
-            ("T", "TELEMETRY"),
-            ("L / H", "NIGHT / BEAMS"),
+            ("E", "정비 구역에서 길게 눌러 수리"),
+            ("T", "주행 정보"),
+            ("L / H", "야간 / 전조등"),
             ("1 / 2", "ENGINE - / +"),
             ("3 / 4", "MUSIC - / +"),
             ("5 / 6", "COPILOT - / +"),
-            ("N / F", "VOICE / FULL SCREEN"),
+            ("N / F", "음성 / 전체 화면"),
         ]
         .iter()
         .enumerate()
@@ -397,8 +397,8 @@ fn pause(g: &Game, u: &mut Ui) {
         mix(g, u);
     }
     u.rect(134., 229., 372., 1., SLATE);
-    u.text(134., 241., 1., COOL, "DAMAGE");
-    for (i, (panel, value)) in ["FRONT", "REAR", "LEFT", "RIGHT"]
+    u.text(134., 241., 1., COOL, "손상");
+    for (i, (panel, value)) in ["전면", "후면", "좌측", "우측"]
         .iter()
         .zip(g.car.damage.panels)
         .enumerate()
@@ -453,7 +453,7 @@ fn garage(g: &Game, u: &mut Ui) {
         GOLD,
         &format!(
             "{}   {:02}/{:02}   [B] SWITCH",
-            ["CLASSIC", "GROUP B", "MODERN", "2000S", "LEGENDS"][g.selected / PAGE],
+            ["클래식", "그룹 B", "현대", "2000년대", "전설"][g.selected / PAGE],
             g.selected + 1,
             CARS.len()
         ),
@@ -464,11 +464,11 @@ fn garage(g: &Game, u: &mut Ui) {
     u.rect(433., 94., 185., 1., [77, 86, 103, 255]);
     for (i, (label, value)) in [
         (
-            "DRIVETRAIN",
+            "구동 방식",
             if c.drive == 0. { "RWD" } else { "AWD" }.to_owned(),
         ),
-        ("TOP SPEED", format!("{:.0} KM/H", c.top * 3.6)),
-        ("SUSPENSION TRAVEL", format!("{:.0} MM", c.travel * 1000.)),
+        ("최고 속도", format!("{:.0} KM/H", c.top * 3.6)),
+        ("서스펜션 이동량", format!("{:.0} MM", c.travel * 1000.)),
     ]
     .iter()
     .enumerate()
@@ -528,9 +528,9 @@ fn garage(g: &Game, u: &mut Ui) {
     );
     route_map(g, u, V(587., 202.), V(55., 28.), false);
     u.rect(556., 224., 5., 5., MINT);
-    u.text(564., 223., 1., COOL, "START");
+    u.text(564., 223., 1., COOL, "출발");
     u.rect(598., 224., 5., 5., POP);
-    u.text(606., 223., 1., COOL, "END");
+    u.text(606., 223., 1., COOL, "도착");
     let page = g.selected / PAGE * PAGE;
     for (i, car) in CARS[page..(page + PAGE).min(CARS.len())].iter().enumerate() {
         if page == LEGENDS {
@@ -686,11 +686,11 @@ fn route_map(g: &Game, u: &mut Ui, origin: V, size: V, live: bool) {
         if !g.rivals.is_empty() {
             u.rect(500., 125., 121., 14., INK);
             u.frame(508., 129., 6., 6., GOLD);
-            u.text(519., 129., 1., PAPER, "YOU");
+            u.text(519., 129., 1., PAPER, "내 차");
             for (i, &colour) in RIVAL_COLOURS.iter().enumerate() {
                 u.rect(549. + i as f32 * 7., 129., 5., 6., colour);
             }
-            u.text(574., 129., 1., PAPER, "RIVALS");
+            u.text(574., 129., 1., PAPER, "상대");
         }
         if close {
             // Keep the stripes visible even when all four cars coincide.
@@ -832,12 +832,12 @@ pub fn draw(g: &Game) -> Ui {
         };
         u.rect(x, y, 106., 16., INK);
         let text = if g.muted {
-            "MASTER MUTED".into()
+            "전체 음소거".into()
         } else {
             match g.mix_channel {
                 Engine => format!("ENGINE  {}%", g.engine_level),
                 Music => format!("MUSIC  {}%", g.music_level),
-                Copilot if !g.navigator => "COPILOT OFF".into(),
+                Copilot if !g.navigator => "안내 음성 꺼짐".into(),
                 Copilot => format!("COPILOT  {}%", g.copilot_level),
             }
         };
@@ -924,13 +924,13 @@ pub fn draw(g: &Game) -> Ui {
     }
     if g.mode == Race {
         let prompt = if g.stop_notice > 0. {
-            Some(("STOP BEFORE RECOVERY".into(), GOLD))
+            Some(("정차 후 복귀하세요".into(), GOLD))
         } else if g.at_limit {
             Some(("STAGE EDGE   TURN BACK OR STOP + R".into(), GOLD))
         } else if g.missed_gate {
             Some(("MISSED GATE   TURN BACK OR STOP + R".into(), POP))
         } else if g.service.repaired > 0. {
-            Some(("REPAIRED    GO!".into(), MINT))
+            Some(("수리 완료. 출발하세요!".into(), MINT))
         } else if let Some((_, d)) = g.pit_ahead() {
             let text = if g.service.elapsed > 0. {
                 format!(
@@ -943,9 +943,9 @@ pub fn draw(g: &Game) -> Ui {
                     (d - PIT_RADIUS).ceil()
                 )
             } else if g.car.damage.total() == 0. {
-                "PIT OPEN    NO DAMAGE".into()
+                "정비 가능 / 손상 없음".into()
             } else {
-                "PIT OPEN    HOLD E TO REPAIR".into()
+                "정비 가능 / E 길게 눌러 수리".into()
             };
             Some((text, MINT))
         } else {
@@ -1022,7 +1022,7 @@ pub fn draw(g: &Game) -> Ui {
             278.,
             1.,
             PAPER,
-            ["FRONT", "REAR", "LEFT", "RIGHT"][damage.last],
+            ["전면", "후면", "좌측", "우측"][damage.last],
         );
         if damage.impact > 0. {
             let a = (damage.impact * 168.) as u8;
@@ -1031,7 +1031,7 @@ pub fn draw(g: &Game) -> Ui {
     }
     if g.diag {
         u.rect(16., 242., 144., 101., INK);
-        u.text(25., 250., 1., GOLD, "SUSPENSION    / MM");
+        u.text(25., 250., 1., GOLD, "서스펜션 / mm");
         for (i, w) in g.car.ride.wheels.iter().enumerate() {
             let y = 266. + i as f32 * 13.;
             u.text(25., y, 1., PAPER, ["FL", "FR", "RL", "RR"][i]);
@@ -1116,7 +1116,7 @@ pub fn draw(g: &Game) -> Ui {
                 u.rect(x - 1., 250., 3., 18., PAPER);
             } else if g.car.launch > 0. {
                 u.rect(223., 239., 194., 25., GOLD);
-                u.centred(245., 2., INK, "LAUNCH BOOST");
+                u.centred(245., 2., INK, "출발 가속");
             } else {
                 u.rect(112., 260., 416., 23., INK);
                 u.centred(
@@ -1149,7 +1149,7 @@ pub fn draw(g: &Game) -> Ui {
         u.dim(0.55);
         u.rect(166., 82., 308., 194., INK);
         u.rect(166., 82., 308., 4., POP);
-        u.centred(104., 2., GOLD, "STAGE COMPLETE");
+        u.centred(104., 2., GOLD, "구간 완료");
         if g.traffic {
             u.centred(121., 1., MINT, &format!("POSITION  {} / 4", g.place()));
         }
