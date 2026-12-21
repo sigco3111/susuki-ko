@@ -32,7 +32,13 @@ pub const TEAL: Colour = [126, 214, 206, 255];
 pub const ADVANCE: f32 = 6.0;
 pub const LINE: f32 = 9.0;
 /// The font picture: every letter from space to `~` in a row, each in a cell of 6 x 8 px.
-pub const FONT_SIZE: (u32, u32) = (95 * 6, 8);
+pub const FONT_SIZE: (u32, u32) = (1280, 888);
+// Galmuri9 by Lee Minseo, SIL OFL 1.1; see docs/licenses/Galmuri-OFL.txt.
+// The raw bitmap is indexed by precomposed Hangul syllable, then by row.
+const KO_ROWS: &[u8; 11172 * 18] = include_bytes!("ko-glyphs.bin");
+fn hangul(c: char) -> Option<usize> {
+    (0xac00..=0xd7a3).contains(&(c as u32)).then(|| c as usize - 0xac00)
+}
 
 /// The letters from space to `~`, five columns each, the top row in the lowest bit.
 const FONT: [[u8; 5]; 95] = [
@@ -72,6 +78,15 @@ pub fn font_picture() -> Vec<u8> {
                 if column >> y & 1 == 1 {
                     px[y * w + n * 6 + x] = 255;
                 }
+            }
+        }
+    }
+    for (i, rows) in KO_ROWS.chunks_exact(18).enumerate() {
+        let (gx, gy) = ((i % 128) * 10, 8 + (i / 128) * 10);
+        for (y, row) in rows.chunks_exact(2).enumerate() {
+            let bits = u16::from_le_bytes([row[0], row[1]]);
+            for x in 0..9 {
+                if bits & (1 << x) != 0 { px[(gy + y) * w + gx + x] = 255; }
             }
         }
     }
@@ -131,7 +146,7 @@ pub const TURN: f32 = std::f32::consts::TAU;
 
 /// The width of a line of text, in px.
 pub fn width(text: &str, scale: f32) -> f32 {
-    (text.chars().count() as f32 * ADVANCE - 1.0).max(0.0) * scale
+    (text.chars().map(|c| if hangul(c).is_some() { 10.0 } else { ADVANCE }).sum::<f32>() - 1.0).max(0.0) * scale
 }
 
 /// The width of a `Ui::key`.
@@ -454,10 +469,18 @@ impl Ui {
     /// is drawn as `?`. Returns the width.
     pub fn text(&mut self, x: f32, y: f32, scale: f32, colour: Colour, text: &str) -> f32 {
         let (x, y, colour) = (self.snap(x), self.snap(y), self.seen(colour));
-        for (n, c) in text.chars().enumerate() {
-            let code = if (' '..='~').contains(&c) { c as u32 - 32 } else { '?' as u32 - 32 };
-            if code != 0 {
-                self.quads.push(UiQuad { rect: [x + n as f32 * ADVANCE * scale, y, 5.0 * scale, 7.0 * scale], uv: [code as f32 * 6.0, 0.0, 5.0, 7.0], colour });
+        let mut at = x;
+        for c in text.chars() {
+            if let Some(i) = hangul(c) {
+                let (gx, gy) = ((i % 128) * 10, 8 + (i / 128) * 10);
+                self.quads.push(UiQuad { rect: [at, y, 9.0 * scale, 9.0 * scale], uv: [gx as f32, gy as f32, 9.0, 9.0], colour });
+                at += 10.0 * scale;
+            } else {
+                let code = if (' '..='~').contains(&c) { c as u32 - 32 } else { '?' as u32 - 32 };
+                if code != 0 {
+                    self.quads.push(UiQuad { rect: [at, y, 5.0 * scale, 7.0 * scale], uv: [code as f32 * 6.0, 0.0, 5.0, 7.0], colour });
+                }
+                at += ADVANCE * scale;
             }
         }
         width(text, scale)
