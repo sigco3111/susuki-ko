@@ -4,7 +4,7 @@ const game = document.querySelector("#game"), status = document.querySelector("#
 let raceFiles
 async function download({url,length},signal,progress){
  const response=await fetch(url,{signal})
- if(!response.ok)throw Error("Download failed "+response.status)
+ if(!response.ok)throw Error("내려받기 실패 "+response.status)
  const data=new Uint8Array(length),reader=response.body.getReader()
  let offset=0
  for(;;){
@@ -14,7 +14,7 @@ async function download({url,length},signal,progress){
   offset+=value.length
   progress(value.length)
  }
- if(offset!==length)throw Error("Incomplete download")
+ if(offset!==length)throw Error("내려받기가 끝나지 않았습니다")
  return data
 }
 function meter(label,total){
@@ -256,6 +256,6 @@ export async function start(run) {
  const assets = await response.json()
  raceFiles = assets.raceFiles
  const pack = await download(assets.garage, undefined, meter("차고", assets.garage.length))
- status.textContent = "AEGEAN RALLY · Preparing garage…"
+ status.textContent = "에게해 랠리 · 차고를 준비하는 중…"
  run(pack)
 }
