@@ -1,0 +1,2 @@
+@font-face{font-family:'Seoul UI Subset';src:url('seoul-ui.woff') format('woff');font-weight:100 900;font-display:swap;unicode-range:U+AC00-D7A3}
+html[lang=ko] body,html[lang=ko] button{font-family:'Seoul UI Subset',system-ui,sans-serif}

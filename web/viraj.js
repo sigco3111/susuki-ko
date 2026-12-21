@@ -21,7 +21,7 @@ function meter(label,total){
  let loaded=0
  return count=>{
   loaded+=count
-  const text="AEGEAN RALLY · Loading "+label+" "+Math.floor(loaded*100/total)+"%"
+  const text="에게해 랠리 · 불러오는 중: "+label+" "+Math.floor(loaded*100/total)+"%"
   if(status.textContent!==text)status.textContent=text
  }
 }
@@ -52,7 +52,7 @@ window.virajRaceReady=(route,player,a,b,c)=>{
   status.textContent=""
   return job.ready=true
  }
- const progress=meter("stage",missing.reduce((n,key)=>n+raceFiles[key].length,0))
+ const progress=meter("구간",missing.reduce((n,key)=>n+raceFiles[key].length,0))
  progress(0)
  Promise.all(missing.map(async name=>{
   const data=await download(raceFiles[name],job.request.signal,
@@ -255,7 +255,7 @@ export async function start(run) {
  if (!response.ok) throw Error("Missing rally assets ("+response.status+")")
  const assets = await response.json()
  raceFiles = assets.raceFiles
- const pack = await download(assets.garage, undefined, meter("garage", assets.garage.length))
+ const pack = await download(assets.garage, undefined, meter("차고", assets.garage.length))
  status.textContent = "AEGEAN RALLY · Preparing garage…"
  run(pack)
 }
