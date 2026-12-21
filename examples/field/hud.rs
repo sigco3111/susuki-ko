@@ -70,25 +70,25 @@ const SLOTS: [(&str, &str, &[&str], bool); 5] =
 
 /// The tips, in the order they are taught: the keys and what they do. Their places are `Settings::known`'s.
 const TIPS: [(&[&str], &str); 6] = [
-    (&["W", "A", "S", "D"], "Follow the path to the shrine"),
-    (&["E"], "Gale: send wind at those ahead"),
-    (&["LMB"], "Strike"),
-    (&["Q"], "Whirl: cut everyone around you"),
-    (&["RMB"], "Guard, as a bandit swings"),
-    (&["R"], "Dash: slip through a blade"),
+    (&["W", "A", "S", "D"], "길을 따라 신사로 가세요"),
+    (&["E"], "돌풍: 전방의 적 공격"),
+    (&["LMB"], "공격"),
+    (&["Q"], "회전 베기: 주변의 적 공격"),
+    (&["RMB"], "산적이 칼을 휘두를 때 방어"),
+    (&["R"], "회피: 적의 칼날 통과"),
 ];
 /// Seconds a tip is shown before it counts as read.
 const TIP_SECS: f32 = 14.0;
 
 const CONTROLS: [(&[&str], &str, &str, bool); 8] = [
-    (&["W", "A", "S", "D"], "Run", "", false),
-    (&["LMB"], "Strike", "Landing cuts earns spirit", false),
-    (&["RMB"], "Guard", "As they swing: blocks and stuns", false),
-    (&["Q"], "Whirl", "Cuts everyone around you", true),
-    (&["E"], "Gale", "Wind that hits all ahead", true),
-    (&["R", "Space"], "Dash", "Blades pass through you", false),
-    (&["M"], "Sound on, off", "", false),
-    (&["Esc"], "Pause", "", false),
+    (&["W", "A", "S", "D"], "이동", "", false),
+    (&["LMB"], "공격", "공격에 성공하면 기력 회복", false),
+    (&["RMB"], "방어", "타이밍을 맞춰 막으면 적이 경직", false),
+    (&["Q"], "회전 베기", "주변 적 모두를 벱니다", true),
+    (&["E"], "돌풍", "전방의 적을 돌풍으로 공격", true),
+    (&["R", "Space"], "회피", "회피 중에는 피해를 받지 않습니다", false),
+    (&["M"], "소리 전환", "", false),
+    (&["Esc"], "일시 정지", "", false),
 ];
 
 pub struct Hud {
@@ -126,26 +126,26 @@ const CAN_QUIT: bool = !cfg!(target_arch = "wasm32");
 fn menu(screen: Screen, s: &Settings) -> Menu {
     let quit = |mut items: Vec<&'static str>| {
         if CAN_QUIT {
-            items.push("Quit");
+            items.push("종료");
         }
         items
     };
     let slider = |name: &str, v: f32| Item::Slider(name.to_string(), v);
     match screen {
-        Screen::Title => Menu::list("THE FIELD", &quit(vec!["Play", "Controls", "Options"])),
-        Screen::Paused => Menu::list("PAUSED", &quit(vec!["Resume", "Controls", "Options", "Start again"])),
-        Screen::Won => Menu::list("THE FIELD IS QUIET", &quit(vec!["Play again", "Options"])),
-        Screen::Lost => Menu::list("YOU FELL", &quit(vec!["Try again", "Controls", "Options"])),
+        Screen::Title => Menu::list("황혼의 들판", &quit(vec!["시작", "조작법", "설정"])),
+        Screen::Paused => Menu::list("일시 정지", &quit(vec!["계속", "조작법", "설정", "다시 시작"])),
+        Screen::Won => Menu::list("들판에 평화가 찾아왔다", &quit(vec!["다시 하기", "설정"])),
+        Screen::Lost => Menu::list("쓰러졌습니다", &quit(vec!["재도전", "조작법", "설정"])),
         Screen::Options => Menu::new(
-            "OPTIONS",
+            "설정",
             vec![
-                slider("Master volume", s.master),
-                slider("Music", s.music),
-                slider("Fight sounds", s.effects),
-                slider("Wind and rain", s.weather),
-                Item::Switch("Screen shake".to_string(), s.shake),
-                Item::Switch("Tips".to_string(), s.tips),
-                Item::Button("Back".to_string()),
+                slider("전체 음량", s.master),
+                slider("음악", s.music),
+                slider("전투 소리", s.effects),
+                slider("바람과 빗소리", s.weather),
+                Item::Switch("화면 흔들림".to_string(), s.shake),
+                Item::Switch("도움말".to_string(), s.tips),
+                Item::Button("뒤로".to_string()),
             ],
         ),
         Screen::Controls | Screen::Playing => Menu::list("", &[]),
@@ -191,8 +191,8 @@ impl Hud {
         self.age = 0.0;
         // back where one was
         let name = match left {
-            Screen::Options => "Options",
-            Screen::Controls => "Controls",
+            Screen::Options => "설정",
+            Screen::Controls => "조작법",
             _ => return,
         };
         self.settings.flush();
@@ -260,11 +260,11 @@ impl Hud {
             Some(Did::Took(n)) => {
                 self.takes += 1;
                 match (self.screen, self.menu.name(n)) {
-                    (_, "Quit") => return Ask::Quit,
-                    (_, "Options") => self.go(Screen::Options),
-                    (_, "Controls") => self.go(Screen::Controls),
+                    (_, "종료") => return Ask::Quit,
+                    (_, "설정") => self.go(Screen::Options),
+                    (_, "조작법") => self.go(Screen::Controls),
                     (Screen::Options, _) => self.go(self.from),
-                    (Screen::Title, _) | (_, "Resume") => self.go(Screen::Playing),
+                    (Screen::Title, _) | (_, "계속") => self.go(Screen::Playing),
                     _ => {
                         self.settings.flush();
                         return Ask::Restart;
@@ -301,7 +301,7 @@ impl Hud {
     fn foot(&self, ui: &mut Ui) {
         let y = ui.size[1] - 16.0;
         let set: &[(&[&str], &str)] = if self.screen == Screen::Options {
-            &[(&["W", "S"], "choose"), (&["A", "D"], "change"), (&["Esc"], "back")]
+            &[(&["W", "S"], "choose"), (&["A", "D"], "change"), (&["Esc"], "뒤로")]
         } else {
             &[(&["W", "S"], "choose"), (&["Enter"], "select")]
         };
@@ -317,7 +317,7 @@ impl Hud {
             x = end + 12.0;
         }
         if self.muted {
-            let text = "The sound is off: M turns it on";
+            let text = "M으로 소리 켜기";
             ui.centred(y - 14.0, 1.0, GOLD, text);
         }
     }
@@ -327,7 +327,7 @@ impl Hud {
         ui.alpha = (self.age / 0.16).min(1.0);
         let pitch = 14.0f32.min(((ui.size[1] - 58.0) / CONTROLS.len() as f32).floor()).max(11.0);
         let top = ((ui.size[1] - 58.0 - pitch * CONTROLS.len() as f32) * 0.5).max(2.0).floor();
-        heading(ui, top, 2.0, "CONTROLS");
+        heading(ui, top, 2.0, "조작법");
         // as wide as the longest line; without the remarks where there is no room for them
         let (keys, names, notes) = (88.0, 84.0, 31.0 * ui::ADVANCE);
         let full = keys + names + notes <= ui.size[0] - 12.0;
@@ -342,17 +342,17 @@ impl Hud {
             ui.label(left + keys, y + 2.0, 1.0, GOLD, name);
             if *spirit {
                 // what it costs: a box like those under the health bar
-                ui.bar(left + keys + 35.0, y + 3.0, 14.0, 5.0, 1.0, TEAL, INK);
+                ui.bar(left + keys + 60.0, y + 3.0, 14.0, 5.0, 1.0, TEAL, INK);
             }
             if full {
                 ui.label(left + keys + names, y + 2.0, 1.0, WHITE, note);
             }
         }
         ui.bar(((ui.size[0] - 218.0) * 0.5).floor(), ui.size[1] - 13.0, 14.0, 5.0, 1.0, TEAL, INK);
-        ui.label(((ui.size[0] - 218.0) * 0.5).floor() + 19.0, ui.size[1] - 14.0, 1.0, DIM, "costs one spirit");
+        ui.label(((ui.size[0] - 218.0) * 0.5).floor() + 19.0, ui.size[1] - 14.0, 1.0, DIM, "기력 1칸 소모");
         let x = ((ui.size[0] + 218.0) * 0.5).floor() - 24.0 - ui::key_width("Esc");
         let cap = ui.key(x - 4.0, ui.size[1] - 16.0, "Esc");
-        ui.label(x + cap, ui.size[1] - 14.0, 1.0, DIM, "back");
+        ui.label(x + cap, ui.size[1] - 14.0, 1.0, DIM, "뒤로");
         ui.alpha = before;
     }
 
@@ -399,7 +399,7 @@ impl Hud {
             ui.rect(mx + 1.0, y + 1.0, 4.0, 5.0, if n < now.foes { GOLD } else { [44, 40, 40, 255] });
         }
         if self.muted {
-            ui.label(right - ui::width("sound off (M)", 1.0), y + 12.0, 1.0, DIM, "sound off (M)");
+            ui.label(right - ui::width("무음 (M)", 1.0), y + 12.0, 1.0, DIM, "무음 (M)");
         }
     }
 
