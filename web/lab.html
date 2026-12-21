@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Susuki lab: engine features in a browser</title>
+<title>스스키 실험실: 브라우저 엔진 기능 모음</title>
 <link rel="icon" href="img/icon.png">
 <style>
   :root { --bg: #14121f; --panel: #1c1a2b; --line: #34304a; --text: #dfe3ee; --dim: #9a98ad; --ok: #7cce76; --bad: #e8695a; --warn: #ecbe60; --pick: #2c2944; }
@@ -52,10 +52,10 @@
 </head>
 <body>
 <header>
-  <h1>Susuki lab</h1>
-  <button id="runall" title="Open every scene in turn and note whether it starts, draws and stays free of errors">Run every scene</button>
-  <button id="report">Report</button>
-  <button id="reset" title="Forget every tick and every automatic result">Clear results</button>
+  <h1>스스키 실험실</h1>
+  <button id="runall" title="모든 장면을 차례로 열고 시작, 렌더링, 오류 여부를 확인">모든 장면 실행</button>
+  <button id="report">보고서</button>
+  <button id="reset" title="수동 및 자동 테스트 결과 지우기">결과 지우기</button>
   <span class="sum" id="sum"></span>
 </header>
 <nav id="tabs" role="tablist" aria-label="Scenes"></nav>
@@ -65,7 +65,7 @@
   <div id="auto" aria-live="polite"></div>
 </main>
 <aside id="side"></aside>
-<dialog id="box"><h3 style="margin-top:0">Report</h3><pre id="out"></pre><button id="copy">Copy</button> <button id="shut">Close</button></dialog>
+<dialog id="box"><h3 style="margin-top:0">보고서</h3><pre id="out"></pre><button id="copy">복사</button> <button id="shut">닫기</button></dialog>
 
 <script>
   // One tab for every engine feature that needs a real browser to prove. Each tab is a scene of examples/lab,
@@ -211,11 +211,11 @@
       bar.append(b);
     });
     const again = document.createElement("button");
-    again.textContent = "Start again";
+    again.textContent = "다시 시작";
     again.style.marginLeft = "auto";
     again.onclick = () => load(tab, variant);
     const alone = document.createElement("a");
-    alone.textContent = "Open alone";
+    alone.textContent = "장면만 열기";
     alone.href = "lab-frame.html?" + query(tab, variant);
     alone.target = "_blank";
     alone.style.color = "var(--dim)";
@@ -225,7 +225,7 @@
     side.textContent = "";
     const h = document.createElement("h3"); h.textContent = tab.name;
     const p = document.createElement("p"); p.textContent = tab.about;
-    const hc = document.createElement("h2"); hc.textContent = "Look for";
+    const hc = document.createElement("h2"); hc.textContent = "확인 항목";
     side.append(h, p, hc);
     tab.look.forEach((text, n) => {
       const row = document.createElement("div"); row.className = "check";
@@ -242,7 +242,7 @@
       row.append(what, box);
       side.append(row);
     });
-    const hk = document.createElement("h2"); hk.textContent = "Keys (click the scene first)";
+    const hk = document.createElement("h2"); hk.textContent = "키 조작 (먼저 장면 클릭)";
     const ul = document.createElement("ul"); ul.className = "keys";
     for (const k of KEYS) {
       const li = document.createElement("li");
@@ -250,7 +250,7 @@
       li.append(k.at(-1));
       ul.append(li);
     }
-    const wasd = document.createElement("li"); wasd.textContent = "WASD or the arrows move the camera, or the driver";
+    const wasd = document.createElement("li"); wasd.textContent = "WASD 또는 방향키로 카메라나 캐릭터 이동";
     ul.append(wasd);
     side.append(hk, ul);
     status();
@@ -300,7 +300,7 @@
       }
     }
     running = false;
-    $("runall").textContent = "Run every scene";
+    $("runall").textContent = "모든 장면 실행";
     draw();
     report();
   };
@@ -324,7 +324,7 @@
   }
   $("report").onclick = report;
   $("shut").onclick = () => $("box").close();
-  $("copy").onclick = async () => { try { await navigator.clipboard.writeText($("out").textContent); $("copy").textContent = "Copied"; } catch { $("copy").textContent = "Select the text and copy it"; } };
+  $("copy").onclick = async () => { try { await navigator.clipboard.writeText($("out").textContent); $("copy").textContent = "복사됨"; } catch { $("copy").textContent = "Select the text and copy it"; } };
   $("reset").onclick = () => { marks = {}; autos = {}; store.set("marks", marks); store.set("autos", autos); load(tab, variant); };
 
   // The address names the tab and the variant (#tiles/1), so a scene can be linked to.

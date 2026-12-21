@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lab scene</title>
+<title>실험실 장면</title>
 <style>
   html, body { margin: 0; height: 100%; background: #101216; overflow: hidden; }
   canvas { display: block; width: 100vw; height: 100vh; outline: none; image-rendering: pixelated; }
@@ -31,7 +31,7 @@
   addEventListener("click", () => canvas.focus());
 
   if (!navigator.gpu) {
-    status.textContent = "This browser does not have WebGPU.";
+    status.textContent = "이 브라우저에서는 WebGPU를 사용할 수 없습니다.";
   } else {
     try {
       const { default: init } = await import("./pkg/lab.js");

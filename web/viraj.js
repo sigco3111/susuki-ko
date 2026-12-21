@@ -1,4 +1,4 @@
-// The shared player initialises WebAssembly. Aegean Rally also needs its
+// The shared player initialises WebAssembly. 에게해 랠리 also needs its
 // garage pack at startup and loads car, road and engine data on demand.
 const game = document.querySelector("#game"), status = document.querySelector("#status");
 let raceFiles
@@ -67,7 +67,7 @@ window.virajRaceReady=(route,player,a,b,c)=>{
   job.failed=true
   job.request.abort()
   console.warn(error)
-  status.textContent="AEGEAN RALLY · Stage download failed · Press R to retry"
+  status.textContent="에게해 랠리 · 구간을 불러오지 못했습니다 · R로 다시 시도"
  })
  return false
 }
@@ -248,7 +248,7 @@ window.virajPreview953=()=>new URLSearchParams(location.search).get("preview")==
 window.virajReady=()=>{status.textContent="";game.focus()}
 addEventListener("keydown",enable)
 game.addEventListener("pointerdown",()=>{game.focus();enable()})
-function fail(e){status.textContent="Aegean Rally · "+(e?.message||e||"Could not start WebGPU.")}
+function fail(e){status.textContent="에게해 랠리 · "+(e?.message||e||"Could not start WebGPU.")}
 addEventListener("unhandledrejection",e=>fail(e.reason))
 export async function start(run) {
  const response = await fetch("./pkg/viraj/manifest.json")

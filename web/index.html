@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Susuki: an agent-friendly engine for pixel-art games</title>
-<meta name="description" content="Susuki is an agent-friendly game engine for pixel-art games, running on WebGPU. Play the demos in the page.">
+<title>Susuki: 픽셀 아트 게임 엔진</title>
+<meta name="description" content="WebGPU에서 돌아가는 픽셀 아트 게임 엔진입니다. 브라우저에서 데모를 실행해 보세요.">
 <meta property="og:title" content="Susuki">
-<meta property="og:description" content="An agent-friendly game engine for pixel-art games, running on WebGPU. Play the demos in the page.">
+<meta property="og:description" content="픽셀 아트 게임을 만드는 에이전트 친화형 엔진, running on WebGPU. Play the demos in the page.">
 <meta property="og:image" content="https://susuki.baylel.games/img/social.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:url" content="https://susuki.baylel.games/">
+
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.png">
@@ -47,33 +47,33 @@
 <body>
 <main>
   <img class="logo" src="img/logo.svg" alt="Susuki">
-  <h1>An agent-friendly game engine for pixel-art games</h1>
-  <p class="lead">Worlds built from sprite stacks, drawn on your GPU with WebGPU. Art, levels and games are all code and text files, and a coding agent can check its own work from the command line. The demos below run entirely in your browser.</p>
-  <p id="nogpu">This browser does not have WebGPU turned on, so the demos cannot start here. They run in current Chrome and Edge, and in Safari and Firefox versions that have WebGPU.</p>
+  <h1>픽셀 아트 게임을 만드는 에이전트 친화형 엔진</h1>
+  <p class="lead">픽셀 아트 단면을 쌓아 만든 세계를 WebGPU로 그립니다. 그래픽과 레벨, 게임이 코드와 텍스트로 구성되어 있어 명령줄에서 작업을 확인할 수 있습니다. 아래 데모 3종은 브라우저에서 실행됩니다.</p>
+  <p id="nogpu">이 브라우저에서는 WebGPU가 꺼져 있어 데모를 시작할 수 없습니다. WebGPU와 하드웨어 가속을 지원하는 최신 브라우저를 사용하세요.</p>
   <div class="games">
     <a class="game" href="play.html?game=field">
       <img src="img/field.png" alt="A swordsman fights bandits in a shrine yard">
-      <div><h2>The field</h2><p>A windy meadow at dusk. Walk the path to the shrine and fight the bandits waiting there. With sound.</p><span class="play">Play</span></div>
+      <div><h2>황혼의 들판</h2><p>바람 부는 해 질 녘 들판을 지나 신사까지 가세요. 길을 지키는 산적과 맞서야 합니다. 소리를 켜면 현장음을 들을 수 있습니다.</p><span class="play">시작</span></div>
     </a>
     <a class="game" href="rainstrike/">
       <img src="img/rainstrike.png" alt="A fighter lands a kick beside the station in the rain">
-      <div><h2>Rainstrike</h2><p>Cross the harbor on foot. Dodge, parry and throw rivals in six rain-soaked districts.</p><span class="play">Play</span></div>
+      <div><h2>레인스트라이크</h2><p>비 내리는 항구의 여섯 구역을 누비며 회피와 받아치기, 던지기로 상대를 제압하세요.</p><span class="play">시작</span></div>
     </a>
     <a class="game" href="play.html?game=viraj">
       <img src="img/viraj.png" alt="A rally car jumps over a crest on the Bozburun coast">
-      <div><h2>Aegean Rally</h2><p>Race three rivals or chase the clock across ten stages. Pick one of 26 cars and drive by day or night.</p><span class="play">Play</span></div>
+      <div><h2>에게해 랠리</h2><p>차량 26종 중 하나를 골라 10개 구간에서 상대 3대와 달리거나 기록에 도전하세요. 야간에도 주행할 수 있습니다.</p><span class="play">시작</span></div>
     </a>
   </div>
   <section class="agent">
-    <h2>Make a game with your agent</h2>
-    <p>Paste this into Claude Code or Codex. It installs the engine, tests it and asks what you want to build.</p>
+    <h2>코딩 에이전트와 게임 만들기</h2>
+    <p>다음 원문 프롬프트를 Claude Code나 Codex에 붙여넣으면 엔진 설치와 테스트를 시작할 수 있습니다.</p>
     <div class="box">
       <div class="bar">
-        <div role="tablist" aria-label="Coding agent">
+        <div role="tablist" aria-label="코딩 에이전트">
           <button role="tab" id="tab-claude" aria-controls="claude" aria-selected="true" tabindex="0">Claude Code</button>
           <button role="tab" id="tab-codex" aria-controls="codex" aria-selected="false" tabindex="-1">Codex</button>
         </div>
-        <button id="copy">Copy prompt</button>
+        <button id="copy">프롬프트 복사</button>
       </div>
       <pre role="tabpanel" id="claude" aria-labelledby="tab-claude">Install Susuki, a pixel-art game engine in Rust and WebGPU, and make a game with me.
 
@@ -104,7 +104,7 @@
 5. Ask me what game I want to make. Then start from the starter game that AGENTS.md suggests for it, build a small first version, test it with --bench, look at a screenshot yourself and show it to me. Do not open a game window without telling me.</pre>
     </div>
   </section>
-  <p class="note">Keyboard, mouse or gamepad. A prototype by Baylel Games. <a href="https://github.com/Baylel-Games/susuki" style="color:#7cce76">Source on GitHub</a>, <a href="https://github.com/Baylel-Games/susuki/releases/tag/v0.1.0" style="color:#7cce76">release 0.1.0</a>. <a href="lab.html" style="color:#7cce76">Engine test page</a>: every feature as a small live scene.</p>
+  <p class="note">키보드·마우스 또는 게임패드. Baylel Games의 프로토타입을 바탕으로 만든 비공식 한글판입니다. <a href="https://github.com/Baylel-Games/susuki" style="color:#7cce76">GitHub 원작</a>, <a href="https://github.com/Baylel-Games/susuki/releases/tag/v0.1.0" style="color:#7cce76">릴리스 0.1.0</a>. <a href="credits/" style="color:#7cce76">라이선스 및 출처</a> · <a href="lab.html" style="color:#7cce76">엔진 실험실</a>: 기능별 예제 장면 모음.</p>
 </main>
 <script>if (!navigator.gpu) document.getElementById("nogpu").style.display = "block";</script>
 <script>
@@ -130,12 +130,12 @@
     const text = panel(tabs.find((t) => t.tabIndex === 0));
     try {
       await navigator.clipboard.writeText(text.textContent);
-      copy.textContent = "Copied";
+      copy.textContent = "복사됨";
     } catch {
       getSelection().selectAllChildren(text);
-      copy.textContent = "Press Ctrl+C";
+      copy.textContent = "Ctrl+C로 복사";
     }
-    setTimeout(() => (copy.textContent = "Copy prompt"), 2000);
+    setTimeout(() => (copy.textContent = "프롬프트 복사"), 2000);
   };
 </script>
 </body>
